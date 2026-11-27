@@ -1,0 +1,667 @@
+# Copyright (C) 2026 miPOS
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: miPOS Factura Electrónica 1.0.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mipos-factura-electronica\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-27T21:24:40+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: mipos-factura-electronica\n"
+
+#. Plugin Name of the plugin
+#: mipos-factura-electronica.php
+#: includes/class-mipos-fe-admin.php:37
+msgid "miPOS Factura Electrónica"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: mipos-factura-electronica.php
+msgid "https://www.mipos.co.cr"
+msgstr ""
+
+#. Description of the plugin
+#: mipos-factura-electronica.php
+msgid "Emite tiquetes y facturas electrónicas de Costa Rica con miPOS para los pedidos pagados de WooCommerce, con descuentos y cupones, y mantiene precios y existencias sincronizados con miPOS."
+msgstr ""
+
+#. Author of the plugin
+#: mipos-factura-electronica.php
+#: includes/class-mipos-fe-admin.php:37
+msgid "miPOS"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:38
+#: includes/class-mipos-fe-admin.php:258
+msgid "Pedidos enviados a miPOS"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:38
+#: includes/class-mipos-fe-admin.php:83
+msgid "Pedidos"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:39
+#: includes/class-mipos-fe-admin.php:379
+#: includes/class-mipos-fe-admin.php:535
+msgid "Catálogo desde miPOS"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:39
+msgid "Catálogo"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:40
+#: includes/class-mipos-fe-admin.php:476
+msgid "Ajustes de miPOS"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:40
+#: includes/class-mipos-fe-admin.php:82
+msgid "Ajustes"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:124
+#: includes/class-mipos-fe-cabys.php:235
+msgid "No tiene permiso para esto."
+msgstr ""
+
+#. translators: %s: company name.
+#: includes/class-mipos-fe-admin.php:157
+#, php-format
+msgid "Conexión correcta con %s, pero la facturación de WooCommerce está apagada o incompleta en miPOS (Configuración › WooCommerce). Los pedidos quedan guardados hasta que se active."
+msgstr ""
+
+#. translators: %s: company name.
+#: includes/class-mipos-fe-admin.php:160
+#, php-format
+msgid "Conexión correcta. Emite: %s."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:171
+msgid "Primero escriba el subdominio de miPOS y el token en Ajustes."
+msgstr ""
+
+#. translators: 1: updated products, 2: reviewed products, 3: products without match.
+#: includes/class-mipos-fe-admin.php:174
+#, php-format
+msgid "Catálogo sincronizado: %1$d actualizados de %2$d revisados; %3$d SKU sin producto en miPOS."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:181
+msgid "Cola enviada a miPOS."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:190
+msgid "El pedido no existe."
+msgstr ""
+
+#. translators: 1: order number, 2: status.
+#: includes/class-mipos-fe-admin.php:202
+#, php-format
+msgid "Pedido #%1$s: %2$s."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:240
+msgid "Falta conectar la tienda con miPOS."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:240
+msgid "Ir a Ajustes"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:259
+#: includes/class-mipos-fe-admin.php:577
+msgid "Enviar la cola ahora"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:261
+msgid "Cada pedido pagado se envía a miPOS, que emite el tiquete o la factura electrónica. Si miPOS no responde, el pedido se reintenta solo."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:264
+msgid "Todos"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:298
+msgid "Pedido"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:299
+#: includes/class-mipos-fe-admin.php:411
+msgid "Fecha"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:300
+msgid "Cliente"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:301
+msgid "Total"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:302
+msgid "Estado en miPOS"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:303
+msgid "Comprobante"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:304
+msgid "Hacienda"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:305
+msgid "Último envío"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:310
+msgid "Todavía no hay pedidos enviados a miPOS. Se envían cuando pasan a un estado pagado elegido en Ajustes."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:333
+#: includes/class-mipos-fe-pedidos.php:375
+msgid "Factura"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:333
+#: includes/class-mipos-fe-pedidos.php:375
+msgid "Tiquete"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:343
+msgid "Enviar ahora"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:346
+msgid "Consultar"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:380
+msgid "Sincronizar ahora"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:384
+msgid "La sincronización está apagada. Actívela en Ajustes › Catálogo desde miPOS."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:386
+msgid "miPOS manda en el precio normal y las existencias de los productos cuyo SKU (o código de barras) es un producto de miPOS. A las existencias se les restan los pedidos que miPOS aún no factura."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:390
+msgid "Última sincronización"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:390
+msgid "Aún no"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:391
+msgid "Próxima"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:391
+msgid "En curso"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:392
+msgid "Revisados"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:393
+msgid "Actualizados"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:394
+msgid "SKU sin producto en miPOS"
+msgstr ""
+
+#. translators: %d: products.
+#: includes/class-mipos-fe-admin.php:405
+#, php-format
+msgid "%d productos tienen en miPOS otra moneda que la tienda: su precio no se cambió."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:408
+msgid "Cambios recientes"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:412
+msgid "Producto"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:413
+msgid "SKU"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:414
+msgid "Precio"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:415
+msgid "Existencias"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:419
+msgid "Sin cambios todavía. Cuando miPOS cambie un precio o una existencia, aparece aquí."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:433
+msgid "SKU que no existen en miPOS"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:434
+msgid "Estos productos no se sincronizan. Ponga en la tienda el SKU igual al código (o al código de barras) del producto en miPOS."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:480
+msgid "Los pedidos pagados se envían a miPOS, que emite el tiquete o la factura electrónica (con descuentos y cupones) y la envía al correo del cliente. miPOS manda en precios y existencias: la tienda los toma de miPOS por el SKU."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:484
+msgid "Conexión"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:487
+msgid "Subdominio de miPOS"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:489
+msgid "Solo el nombre con el que entra a miPOS: si entra a https://miempresa.mipos.co.cr, escriba «miempresa»."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:492
+msgid "Token"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:493
+msgid "(guardado)"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:494
+msgid "Se genera en miPOS › Configuración › WooCommerce. Déjelo vacío para conservar el guardado."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:498
+msgid "Emisión"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:501
+msgid "Comprobantes"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:503
+msgid "Tiquete electrónico a todos; factura a quien la pida"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:504
+msgid "Solo facturas (a quien la pida); los demás pedidos no se envían"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:508
+msgid "Enviar cuando el pedido pasa a"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:513
+msgid "Con pago contra entrega, deje solo «Completado» y complete el pedido al cobrar."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:517
+#: includes/class-mipos-fe-cabys.php:72
+msgid "IVA"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:519
+msgid "WooCommerce calcula el IVA (impuestos configurados)"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:520
+msgid "Los precios de la tienda ya incluyen el IVA (sin impuestos en WooCommerce)"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:521
+msgid "La tarifa de IVA de cada línea sale del producto en miPOS. Si lo cobrado no cuadra con esa tarifa, miPOS no emite y avisa."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:525
+msgid "Checkout"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:526
+msgid "Preguntar «¿Desea factura electrónica?» con tipo y número de identificación"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:529
+msgid "CAByS por defecto"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:531
+msgid "Para los productos cuyo SKU no existe en miPOS y que no tienen su propio CAByS (en el producto › General): miPOS crea el producto con este CAByS y la tarifa de IVA que Hacienda indica. Vacío = esos pedidos quedan «por asignar» en miPOS."
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:538
+msgid "Sincronizar"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:540
+msgid "Precio normal (el precio rebajado no se toca)"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:541
+msgid "Existencias (de los productos con control de inventario en miPOS)"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:545
+msgid "Cada"
+msgstr ""
+
+#. translators: %d: minutes.
+#: includes/class-mipos-fe-admin.php:548
+#, php-format
+msgid "%d minutos"
+msgstr ""
+
+#. translators: 1: date, 2: updated, 3: reviewed, 4: without match.
+#: includes/class-mipos-fe-admin.php:557
+#, php-format
+msgid "Última: %1$s · %2$d actualizados de %3$d · %4$d SKU sin producto en miPOS"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:575
+msgid "Herramientas"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:577
+msgid "Probar conexión"
+msgstr ""
+
+#: includes/class-mipos-fe-admin.php:577
+msgid "Sincronizar catálogo ahora"
+msgstr ""
+
+#: includes/class-mipos-fe-ajustes.php:76
+msgid "El token no tiene el formato de miPOS (empieza con «mpw_»). Cópielo completo desde miPOS › Configuración › WooCommerce."
+msgstr ""
+
+#: includes/class-mipos-fe-ajustes.php:86
+msgid "El CAByS tiene 13 dígitos."
+msgstr ""
+
+#: includes/class-mipos-fe-ajustes.php:125
+msgid "Escriba solo el subdominio de miPOS (letras, números y guiones), por ejemplo «miempresa»."
+msgstr ""
+
+#: includes/class-mipos-fe-api.php:23
+msgid "Falta el subdominio de miPOS o el token (miPOS › Ajustes)."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/class-mipos-fe-api.php:51
+#, php-format
+msgid "No se pudo conectar con miPOS: %s"
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/class-mipos-fe-api.php:62
+#, php-format
+msgid "miPOS respondió con el código %d."
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:70
+msgid "Buscando en Hacienda…"
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:71
+msgid "Hacienda no encontró nada con esas palabras. Pruebe con otras más generales (por ejemplo «camisa algodón»)."
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:73
+msgid "Elegir"
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:74
+msgid "Escriba qué es el producto o el código de 13 dígitos."
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:75
+msgid "La sesión venció. Recargue la página e intente de nuevo."
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:76
+msgid "No se pudo buscar el CAByS"
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:97
+msgid "Buscar: «camisa algodón»"
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:98
+msgid "Buscar en Hacienda"
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:107
+msgid "CAByS (miPOS)"
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:110
+msgid "Solo se usa si el SKU no existe en miPOS: miPOS crea el producto con este CAByS. Vacío = el CAByS por defecto de los ajustes."
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:110
+msgid "Solo se usa si el SKU no existe en miPOS: miPOS crea el producto con este CAByS. Si no tiene, el pedido queda «por asignar»."
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:134
+msgid "CAByS (miPOS) de esta variación"
+msgstr ""
+
+#: includes/class-mipos-fe-cabys.php:135
+msgid "El del producto"
+msgstr ""
+
+#. translators: %s: technical error.
+#: includes/class-mipos-fe-cabys.php:219
+#, php-format
+msgid "No se pudo consultar a Hacienda desde este servidor (%s)."
+msgstr ""
+
+#. translators: %d: HTTP status.
+#: includes/class-mipos-fe-cabys.php:225
+#, php-format
+msgid "Hacienda no respondió la búsqueda de CAByS (HTTP %d). Intente de nuevo en un momento."
+msgstr ""
+
+#: includes/class-mipos-fe-checkout.php:34
+msgid "Cédula física"
+msgstr ""
+
+#: includes/class-mipos-fe-checkout.php:35
+msgid "Cédula jurídica"
+msgstr ""
+
+#: includes/class-mipos-fe-checkout.php:36
+msgid "DIMEX"
+msgstr ""
+
+#: includes/class-mipos-fe-checkout.php:37
+msgid "NITE"
+msgstr ""
+
+#: includes/class-mipos-fe-checkout.php:65
+msgid "Elija el tipo de identificación para la factura electrónica."
+msgstr ""
+
+#. translators: 1: identification type, 2: number of digits.
+#: includes/class-mipos-fe-checkout.php:72
+#, php-format
+msgid "La identificación (%1$s) debe tener %2$s dígitos."
+msgstr ""
+
+#: includes/class-mipos-fe-checkout.php:117
+#: includes/class-mipos-fe-checkout.php:200
+msgid "¿Desea factura electrónica?"
+msgstr ""
+
+#: includes/class-mipos-fe-checkout.php:145
+#: includes/class-mipos-fe-checkout.php:210
+msgid "Tipo de identificación"
+msgstr ""
+
+#: includes/class-mipos-fe-checkout.php:156
+#: includes/class-mipos-fe-checkout.php:220
+msgid "Número de identificación"
+msgstr ""
+
+#: includes/class-mipos-fe-checkout.php:195
+msgid "Comprobante electrónico"
+msgstr ""
+
+#: includes/class-mipos-fe-checkout.php:212
+msgid "Elija…"
+msgstr ""
+
+#: includes/class-mipos-fe-checkout.php:230
+msgid "La factura se emite a nombre de la empresa de facturación (si la escribió) o de su nombre, y se envía a su correo."
+msgstr ""
+
+#: includes/class-mipos-fe-checkout.php:249
+msgid "Para la factura electrónica escriba un correo válido."
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:22
+msgid "En cola"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:23
+msgid "Reintentando"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:24
+msgid "Recibido en miPOS, por facturar"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:25
+msgid "Comprobante emitido"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:26
+msgid "Falta asignar productos en miPOS"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:27
+msgid "Con error"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:28
+msgid "Ignorado en miPOS"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:29
+msgid "Sin comprobante (no pidió factura)"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:90
+msgid "miPOS: este pedido ya tiene comprobante electrónico. Para anularlo emita una nota de crédito en miPOS."
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:256
+msgid "miPOS no confirmó el pedido."
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:321
+msgid "Recibido en miPOS, por facturar."
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:393
+msgid "Hacienda: procesando"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:394
+msgid "Hacienda: esperando respuesta"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:395
+msgid "Aceptado por Hacienda"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:396
+msgid "Rechazado por Hacienda"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:397
+msgid "Anulado"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:398
+msgid "Error en el documento"
+msgstr ""
+
+#. translators: %s: currency code.
+#: includes/class-mipos-fe-pedidos.php:427
+#, php-format
+msgid "miPOS solo factura en colones o dólares; el pedido está en %s."
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:465
+msgid "El pedido no tiene productos."
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:531
+msgid "Factura electrónica miPOS"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:547
+msgid "Pidió factura:"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:547
+msgid "Sí"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:547
+msgid "No (tiquete)"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:549
+msgid "Aún no se envía a miPOS. Se envía al pasar a un estado pagado de los ajustes, o con la acción «Enviar a miPOS»."
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:552
+msgid "Estado:"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:555
+msgid "Factura electrónica"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:555
+msgid "Tiquete electrónico"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:559
+msgid "Clave:"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:569
+msgid "SKU sin producto en miPOS (asígnelos en miPOS › Configuración › WooCommerce o use el código de miPOS como SKU):"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:586
+msgid "miPOS: enviar el pedido ahora"
+msgstr ""
+
+#: includes/class-mipos-fe-pedidos.php:589
+msgid "miPOS: consultar el estado"
+msgstr ""
+
+#: mipos-factura-electronica.php:46
+msgid "miPOS Factura Electrónica necesita WooCommerce activo."
+msgstr ""
