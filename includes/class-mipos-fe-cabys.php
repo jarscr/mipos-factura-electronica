@@ -117,9 +117,12 @@ final class MiPOS_FE_Cabys {
 	 * @param WC_Product $prod Producto.
 	 */
 	public static function guardar_producto( $prod ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce verifica el nonce del formulario del producto.
+		$nonce = isset( $_POST['woocommerce_meta_nonce'] ) ? sanitize_key( wp_unslash( $_POST['woocommerce_meta_nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'woocommerce_save_data' ) || ! current_user_can( 'edit_product', $prod->get_id() ) ) {
+			return;
+		}
 		if ( isset( $_POST['mipos_fe_cabys'] ) ) {
-			$prod->update_meta_data( self::META, self::limpiar( sanitize_text_field( wp_unslash( $_POST['mipos_fe_cabys'] ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$prod->update_meta_data( self::META, self::limpiar( sanitize_text_field( wp_unslash( $_POST['mipos_fe_cabys'] ) ) ) );
 		}
 	}
 
@@ -143,11 +146,18 @@ final class MiPOS_FE_Cabys {
 	 * @param int                  $i   Índice.
 	 */
 	public static function guardar_variacion( $var, $i ) {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- WooCommerce verifica el nonce al guardar variaciones.
+		// Las variaciones se guardan por AJAX (nonce «save-variations») o junto con el producto (nonce del formulario).
+		$ajax = isset( $_POST['security'] ) ? sanitize_key( wp_unslash( $_POST['security'] ) ) : '';
+		$form = isset( $_POST['woocommerce_meta_nonce'] ) ? sanitize_key( wp_unslash( $_POST['woocommerce_meta_nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $ajax, 'save-variations' ) && ! wp_verify_nonce( $form, 'woocommerce_save_data' ) ) {
+			return;
+		}
+		if ( ! current_user_can( 'edit_product', $var->get_parent_id() ) ) {
+			return;
+		}
 		if ( isset( $_POST['mipos_fe_cabys_var'][ $i ] ) ) {
 			$var->update_meta_data( self::META, self::limpiar( sanitize_text_field( wp_unslash( $_POST['mipos_fe_cabys_var'][ $i ] ) ) ) );
 		}
-		// phpcs:enable
 	}
 
 	/**

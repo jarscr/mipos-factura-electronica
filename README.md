@@ -64,4 +64,4 @@ wp plugin check mipos-factura-electronica
 
 ## Licencia
 
-[GPL-2.0-or-later](LICENSE). © miPOS.
+[GPL-2.0-or-later](LICENSE). © JARS CR, dueño de miPOS. Términos: https://www.mipos.co.cr/terminos · Privacidad: https://www.mipos.co.cr/privacidad

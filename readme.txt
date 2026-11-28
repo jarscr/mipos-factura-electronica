@@ -1,10 +1,10 @@
 === miPOS Factura Electrónica ===
-Contributors: mipos
-Tags: factura electronica, costa rica, hacienda, woocommerce, tiquete electronico
+Contributors: jarscr
+Tags: electronic invoice, costa rica, hacienda, woocommerce, factura electronica
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,73 +12,91 @@ Costa Rica electronic invoices and tickets (Hacienda v4.4) for WooCommerce order
 
 == Description ==
 
-**miPOS Factura Electrónica** conecta su tienda WooCommerce con [miPOS](https://mipos.co.cr), el sistema de punto de venta y facturación electrónica para Costa Rica.
+**miPOS Factura Electrónica** connects your WooCommerce store with [miPOS](https://www.mipos.co.cr), the point of sale and electronic invoicing system for Costa Rica.
 
-* Cada pedido pagado se envía a miPOS, que emite el **tiquete electrónico** o la **factura electrónica** (si el cliente la pide en el checkout con su cédula) y la envía al correo del cliente.
-* Los **descuentos, cupones y rebajas** pasan a la factura línea por línea. El envío y los cargos adicionales también.
-* El CAByS, la tarifa de IVA y la unidad de medida salen del producto en miPOS, buscado por el **SKU** (igual al código del producto en miPOS) o por el código de barras.
-* **miPOS manda en el catálogo:** la tienda toma de miPOS el precio normal y las existencias, cada 5 a 60 minutos.
-* Funciona como una caja más: cada pedido tiene un identificador único y una cola con reintentos. Si se cae la conexión, el pedido se envía después y **nunca se emite dos veces**.
-* Checkout clásico y Checkout Blocks. Compatible con HPOS (almacenamiento de pedidos de alto rendimiento).
-* En cada pedido: tipo de comprobante, consecutivo, clave y estado de Hacienda.
+* Every paid order is sent to miPOS, which issues the **electronic ticket** (tiquete electrónico) or the **electronic invoice** (factura electrónica, when the customer asks for it at checkout with their ID number) and emails it to the customer.
+* **Discounts, coupons and sale prices** are carried to the invoice line by line. Shipping and fees too.
+* The CAByS code, VAT rate and unit of measure come from the product in miPOS, matched by **SKU** (equal to the product code in miPOS) or by barcode.
+* **miPOS is the source of truth for the catalog:** the store takes the regular price and stock from miPOS every 5 to 60 minutes.
+* It works like one more cash register: every order has a unique ID and goes into a queue with retries. If the connection drops, the order is sent later and **is never issued twice**.
+* Each product (and variation) can have its own CAByS code, with a search in the Ministry of Finance catalog, plus a default CAByS. If the SKU does not exist in miPOS, miPOS creates the product with that CAByS.
+* A **miPOS** admin menu shows each order's status (consecutive number, key and Hacienda status), the price and stock changes, and the SKUs missing in miPOS.
+* Classic checkout and Checkout Blocks. Compatible with HPOS (High-Performance Order Storage).
 
-Necesita una cuenta de miPOS con la versión 5.0.3 o superior.
+Requires a miPOS account, version 5.0.3 or later.
+
+The plugin's admin screens and checkout fields are in Spanish, the language of its users in Costa Rica.
+
+= Who develops it =
+
+This plugin is developed and maintained by **JARS CR**, the company that owns **miPOS** ([www.mipos.co.cr](https://www.mipos.co.cr)). It is the official miPOS integration for WooCommerce and it is free.
+
+The plugin connects to the miPOS electronic invoicing service, which issues the documents to the Costa Rica Ministry of Finance (Ministerio de Hacienda). What data is sent, to which domain and when is explained in the "External services" section below.
+
+* miPOS Terms of service: https://www.mipos.co.cr/terminos
+* miPOS Privacy policy: https://www.mipos.co.cr/privacidad
 
 == External services ==
 
-This plugin connects to the **miPOS** service of the merchant (`https://<subdomain>.mipos.co.cr`, with the subdomain entered in miPOS › Settings). miPOS is the electronic invoicing provider that issues the documents to the Costa Rica Ministry of Finance (Ministerio de Hacienda). The plugin does not work without it.
+This plugin connects to the **miPOS** service of the merchant (`https://<subdomain>.mipos.co.cr`, with the subdomain entered in miPOS › Ajustes). miPOS is the electronic invoicing provider that issues the documents to the Costa Rica Ministry of Finance (Ministerio de Hacienda). The plugin does not work without it.
 
 What is sent and when:
 
-* **When an order reaches a paid status selected in the settings** (and on automatic retries): order number and date, currency, totals, product lines (SKU, barcode, name, quantity, amounts before and after discounts, tax), shipping and fees, payment method title, and the customer's billing name, company, email and phone. If the customer requested an invoice, the identification type and number.
+* **When an order reaches a paid status selected in the settings** (and on automatic retries): order number and date, currency, totals, product lines (SKU, barcode, name, quantity, amounts before and after discounts, tax, CAByS code), shipping and fees, payment method title, and the customer's billing name, company, email and phone. If the customer requested an invoice, the identification type and number.
 * **Every few minutes while orders are pending**: the order identifiers, to read the invoice status (consecutive number, key and Hacienda status).
-* **On the catalog schedule (5–60 minutes) and with "Sync now"**: the SKUs of the store products, to receive their price and stock.
-* **With "Test connection"**: only the store address.
+* **On the catalog schedule (5–60 minutes) and with "Sincronizar ahora" (Sync now)**: the SKUs of the store products, to receive their price and stock.
+* **With "Probar conexión" (Test connection)**: only the store address.
 
 The CAByS search ("Buscar en Hacienda" on a product or in the settings) goes through miPOS, which queries the public **CAByS catalog of the Costa Rica Ministry of Finance**; if miPOS is not connected or does not answer, the plugin queries that catalog directly (`https://api.hacienda.go.cr/fe/cabys`). Only the search words (or the 13-digit code) are sent; no customer or order data. Results are cached for one day. Service of the Ministerio de Hacienda: [Terms and information](https://www.hacienda.go.cr/).
 
-All requests use the token generated in miPOS and the store address. miPOS: [Privacy policy](https://www.mipos.co.cr/privacidad).
+All requests use the token generated in miPOS and the store address. Nothing is sent until the merchant enters the subdomain and token and the connection is active.
+
+The miPOS service is provided by JARS CR, the owner of miPOS. miPOS: [Terms of service](https://www.mipos.co.cr/terminos) · [Privacy policy](https://www.mipos.co.cr/privacidad).
 
 == Installation ==
 
-1. Instale y active el plugin (necesita WooCommerce).
-2. En miPOS, **Configuración › WooCommerce**: elija la empresa emisora y el usuario que emite, y presione **Generar token**.
-3. En WordPress, **miPOS › Ajustes**: escriba el subdominio de miPOS (si entra a https://miempresa.mipos.co.cr, escriba «miempresa») y pegue el token. Presione **Probar conexión**.
-4. Ponga en cada producto de la tienda el **SKU igual al código del producto en miPOS** (o el código de barras).
-5. En miPOS active **Facturar los pedidos de WooCommerce**.
+1. Install and activate the plugin (it requires WooCommerce).
+2. In miPOS, go to **Configuración › WooCommerce**: choose the issuing company and the issuing user, and press **Generar token** (Generate token).
+3. In WordPress, go to **miPOS › Ajustes** (Settings): enter your miPOS subdomain (if you use https://mycompany.mipos.co.cr, enter "mycompany") and paste the token. Press **Probar conexión** (Test connection).
+4. Set the **SKU of each store product equal to the product code in miPOS** (or its barcode), or give it a CAByS code.
+5. In miPOS, turn on **Facturar los pedidos de WooCommerce** (Invoice WooCommerce orders).
 
 == Frequently Asked Questions ==
 
-= ¿Qué pasa si un SKU no existe en miPOS? =
+= What happens if a SKU does not exist in miPOS? =
 
-Si el producto tiene CAByS (en Producto › General, con el botón «Buscar en Hacienda») o hay un CAByS por defecto en los ajustes, miPOS crea el producto con ese CAByS y la tarifa de IVA que indica Hacienda, y factura. Si no, el pedido queda «por asignar». En miPOS › Configuración › WooCommerce se elige el producto para ese SKU una sola vez; el pedido se factura y los siguientes ya no preguntan.
+If the product has a CAByS code (in Product › General, with the "Buscar en Hacienda" button) or there is a default CAByS in the settings, miPOS creates the product with that CAByS and the VAT rate given by Hacienda, and issues the invoice. Otherwise the order stays "por asignar" (to be assigned). In miPOS › Configuración › WooCommerce you choose the product for that SKU once; the order is invoiced and later orders no longer ask.
 
-= ¿Qué pasa si la tienda cobró un IVA distinto al del producto en miPOS? =
+= What happens if the store charged a different VAT than the product in miPOS? =
 
-miPOS no emite y avisa la diferencia, para que el comprobante coincida con lo cobrado. Corrija la tarifa (en miPOS o en la tienda) y presione «Reintentar» en miPOS.
+miPOS does not issue the document and reports the difference, so the invoice always matches what was charged. Fix the rate (in miPOS or in the store) and press "Reintentar" (Retry) in miPOS.
 
-= ¿Emite notas de crédito por devoluciones? =
+= Does it issue credit notes for refunds? =
 
-No en esta versión. Si un pedido con comprobante se cancela o reembolsa, el plugin lo anota en el pedido; la nota de crédito se emite desde miPOS.
+Not in this version. If an order with a document is cancelled or refunded, the plugin adds a note to the order; the credit note is issued from miPOS.
 
-= ¿Mis precios incluyen IVA y no uso los impuestos de WooCommerce? =
+= My prices include VAT and I do not use WooCommerce taxes =
 
-Elija «Los precios de la tienda ya incluyen el IVA» en los ajustes. miPOS separa el IVA con la tarifa de cada producto.
+Choose "Los precios de la tienda ya incluyen el IVA" (Store prices already include VAT) in the settings. miPOS separates the VAT using each product's rate.
 
 == Changelog ==
 
+= 1.0.5 =
+* Readme in English, with the author (JARS CR, owner of miPOS) and the external services used by the plugin.
+* The product and variation CAByS is saved only with the form nonce and the permission to edit the product.
+
 = 1.0.4 =
-* Corrige el buscador de CAByS en la edición del producto (no mostraba los resultados).
+* Fixes the CAByS search on the product edit screen (results were not shown).
 
 = 1.0.3 =
-* La conexión se configura solo con el subdominio de miPOS.
-* La búsqueda de CAByS pasa por miPOS (y directo a Hacienda si miPOS no responde), con el motivo cuando falla.
+* The connection is set up with the miPOS subdomain only.
+* The CAByS search goes through miPOS (and directly to Hacienda if miPOS does not answer), showing the reason when it fails.
 
 = 1.0.2 =
-* CAByS en cada producto (y variación) con búsqueda en el catálogo de Hacienda, y CAByS por defecto en los ajustes: si el SKU no existe en miPOS, miPOS crea el producto con ese CAByS en lugar de dejar el pedido «por asignar».
+* CAByS on each product (and variation) with a search in the Hacienda catalog, and a default CAByS in the settings: if the SKU does not exist in miPOS, miPOS creates the product with that CAByS instead of leaving the order "por asignar".
 
 = 1.0.1 =
-* Menú propio «miPOS» en el administrador: Pedidos (estado en miPOS, comprobante, Hacienda, enviar o consultar), Catálogo (cambios de precio y existencias, SKU sin producto) y Ajustes.
+* Own "miPOS" admin menu: Pedidos (orders: miPOS status, document, Hacienda, send or check), Catálogo (catalog: price and stock changes, SKUs without a product) and Ajustes (settings).
 
 = 1.0.0 =
-* Primera versión: tiquete y factura electrónica con descuentos por línea, envío y cargos; cola con reintentos sin duplicados; estado de Hacienda en el pedido; precios y existencias desde miPOS; checkout clásico y Blocks.
+* First version: electronic ticket and invoice with line discounts, shipping and fees; queue with retries and no duplicates; Hacienda status on the order; prices and stock from miPOS; classic and Blocks checkout.
