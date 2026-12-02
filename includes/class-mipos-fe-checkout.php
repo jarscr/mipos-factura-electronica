@@ -160,9 +160,7 @@ final class MiPOS_FE_Checkout {
 				'hidden'            => $condicionales ? $no_marcada : false,
 				'sanitize_callback' => array( __CLASS__, 'digitos' ),
 				'attributes'        => array(
-					'autocomplete' => 'off',
-					'maxLength'    => 15,
-					'inputmode'    => 'numeric',
+					'maxLength' => 15,
 				),
 			)
 		);
@@ -171,6 +169,10 @@ final class MiPOS_FE_Checkout {
 	/** Script del checkout clásico (muestra u oculta los campos). */
 	public static function scripts() {
 		if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || is_order_received_page() ) {
+			return;
+		}
+		// El checkout de bloques muestra u oculta los campos por sí mismo: el script solo hace falta en el clásico.
+		if ( has_block( 'woocommerce/checkout', (int) wc_get_page_id( 'checkout' ) ) ) {
 			return;
 		}
 		wp_enqueue_script( 'mipos-fe-checkout', plugins_url( 'assets/checkout.js', MIPOS_FE_FILE ), array( 'jquery' ), MIPOS_FE_VERSION, true );

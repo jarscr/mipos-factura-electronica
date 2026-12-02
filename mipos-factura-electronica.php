@@ -3,7 +3,7 @@
  * Plugin Name:          miPOS Factura Electrónica
  * Plugin URI:           https://www.mipos.co.cr/integraciones
  * Description:          Emite tiquetes y facturas electrónicas de Costa Rica con miPOS para los pedidos pagados de WooCommerce, con descuentos y cupones, y mantiene precios y existencias sincronizados con miPOS.
- * Version:              1.0.5
+ * Version:              1.0.6
  * Requires at least:    6.4
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MIPOS_FE_VERSION', '1.0.5' );
+define( 'MIPOS_FE_VERSION', '1.0.6' );
 define( 'MIPOS_FE_FILE', __FILE__ );
 define( 'MIPOS_FE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MIPOS_FE_URL', plugin_dir_url( __FILE__ ) );

@@ -4,7 +4,7 @@ Tags: electronic invoice, costa rica, hacienda, woocommerce, factura electronica
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,10 @@ Not in this version. If an order with a document is cancelled or refunded, the p
 Choose "Los precios de la tienda ya incluyen el IVA" (Store prices already include VAT) in the settings. miPOS separates the VAT using each product's rate.
 
 == Changelog ==
+
+= 1.0.6 =
+* Checkout Blocks: the identification number field no longer passes the unsupported inputmode attribute, so WooCommerce registers it without notices.
+* The classic checkout script is no longer loaded on the Checkout block page.
 
 = 1.0.5 =
 * Readme in English, with the author (JARS CR, owner of miPOS) and the external services used by the plugin.
